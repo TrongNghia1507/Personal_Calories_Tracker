@@ -1,0 +1,18 @@
+{
+  "name": "Theo Dõi Calo & Cân Nặng 2027",
+  "short_name": "Calo 2027",
+  "description": "Ứng dụng cá nhân theo dõi Calo, Macro, BMI và Cân nặng năm 2027",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FB",
+  "theme_color": "#2C3E50",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
