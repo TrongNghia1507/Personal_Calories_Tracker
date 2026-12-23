@@ -17,3 +17,4 @@ Mở `http://localhost:3000`.
 
 ## Cấu hình Supabase & Deploy Vercel
 Xem hướng dẫn chi tiết từng bước tại [DEPLOY_GUIDE.md](./DEPLOY_GUIDE.md).
+## Link Vercel: https://personal-calories-tracker.vercel.app/
