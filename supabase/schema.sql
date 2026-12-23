@@ -73,12 +73,15 @@ create table if not exists daily_log_entries (
   created_at timestamptz not null default now()
 );
 
--- Tắt RLS cho app cá nhân dùng 1 mình (hoặc bạn có thể bật Auth sau)
+-- Tắt RLS và cấp quyền cho app cá nhân dùng 1 mình
 alter table user_profile disable row level security;
 alter table monthly_weights disable row level security;
 alter table food_items disable row level security;
 alter table daily_blocks disable row level security;
 alter table daily_log_entries disable row level security;
+
+grant usage on schema public to anon, authenticated;
+grant all privileges on table user_profile, monthly_weights, food_items, daily_blocks, daily_log_entries to anon, authenticated;
 
 -- Bật Realtime đồng bộ 2 chiều tức thì giữa điện thoại và web PC
 alter publication supabase_realtime add table food_items;

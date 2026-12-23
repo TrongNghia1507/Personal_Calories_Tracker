@@ -19,7 +19,7 @@ interface DailyLogTabProps {
   blocks: DailyBlock[];
   foods: FoodItem[];
   dailyTargetCalories: number;
-  onCreateBlock: (dateISO: string) => Promise<void>;
+  onCreateBlock: (dateISO: string) => Promise<string | void>;
   onAddEntry: (blockId: string, food: FoodItem, meal: MealType, grams: number) => Promise<void>;
   onDeleteEntry: (blockId: string, entryId: string) => Promise<void>;
   onToggleBlockStatus: (blockId: string, nextStatus: "open" | "closed") => Promise<void>;
@@ -77,7 +77,8 @@ export function DailyLogTab({
     if (!dateStr) return;
     setBusy(true);
     try {
-      await onCreateBlock(dateStr);
+      const createdId = await onCreateBlock(dateStr);
+      if (createdId) setExpandedId(createdId);
       setShowCustomDate(false);
     } finally {
       setBusy(false);

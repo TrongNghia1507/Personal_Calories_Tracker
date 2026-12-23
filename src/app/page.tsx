@@ -42,6 +42,7 @@ export default function HomePage() {
   const [tab, setTab] = useState<TabId>("log");
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [monthlyWeights, setMonthlyWeights] = useState<MonthlyWeight[]>(DEFAULT_MONTHLY_WEIGHTS);
@@ -87,14 +88,25 @@ export default function HomePage() {
 
   const targets = useMemo(() => calculateTargets(profile), [profile]);
 
-  const handleCreateBlock = async (dateISO: string) => {
-    await createDailyBlock(dateISO, profile);
-    await refresh(true);
+  const handleCreateBlock = async (dateISO: string): Promise<string | void> => {
+    try {
+      setErrorMsg(null);
+      const created = await createDailyBlock(dateISO, profile);
+      await refresh(true);
+      return created.id;
+    } catch (e: unknown) {
+      setErrorMsg(e instanceof Error ? e.message : "Không thể tạo ngày mới.");
+    }
   };
 
   const handleAddEntry = async (blockId: string, food: FoodItem, meal: MealType, grams: number) => {
-    await addLogEntry(blockId, food, meal, grams);
-    await refresh(true);
+    try {
+      setErrorMsg(null);
+      await addLogEntry(blockId, food, meal, grams);
+      await refresh(true);
+    } catch (e: unknown) {
+      setErrorMsg(e instanceof Error ? e.message : "Không thể thêm món.");
+    }
   };
 
   const handleDeleteEntry = async (blockId: string, entryId: string) => {
@@ -175,6 +187,18 @@ export default function HomePage() {
 
         {/* Main Content */}
         <main className="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-24">
+          {errorMsg && (
+            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center justify-between gap-2">
+              <span><strong>Lỗi đồng bộ:</strong> {errorMsg}</span>
+              <button
+                type="button"
+                onClick={() => setErrorMsg(null)}
+                className="font-bold px-2 py-0.5 rounded hover:bg-red-100"
+              >
+                ✕
+              </button>
+            </div>
+          )}
           {loading ? (
             <div className="py-16 text-center text-sm text-slate-500">Đang tải dữ liệu...</div>
           ) : (
